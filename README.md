@@ -1,0 +1,21 @@
+# IncidentIQ
+
+IncidentIQ is an evidence-first production incident intelligence control room. This local prototype demonstrates the intended recruiter-facing product surface for incident triage, log evidence, runbook retrieval, and reliability analytics.
+
+## Included in this build
+
+- Responsive control-room dashboard with dark navigation and light operational canvas.
+- Overview metrics for active incidents, MTTR, ingest volume, and AI resolution rate.
+- Incident command view with severity, status, and service context.
+- Log explorer with searchable normalized evidence rows.
+- Knowledge base view with runbook/chunk/relevance signals.
+- Analytics view with MTTR, coverage, recurrence, and service distribution visuals.
+- Safe client-side ingestion feedback: uploaded files are only acknowledged in the UI and are never executed.
+
+## Run locally
+
+Open `index.html` in a browser. The project is intentionally dependency-free for this prototype so the interaction surface can be reviewed without credentials, a database, or an external model provider.
+
+## Production follow-through
+
+The next backend slice would connect the existing UI contracts to FastAPI endpoints for multipart log ingestion, deterministic rules, PostgreSQL/pgvector retrieval, and structured model analysis. Any remediation action should remain approval-gated.
