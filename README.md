@@ -19,3 +19,9 @@ Open `index.html` in a browser. The project is intentionally dependency-free for
 ## Production follow-through
 
 The next backend slice would connect the existing UI contracts to FastAPI endpoints for multipart log ingestion, deterministic rules, PostgreSQL/pgvector retrieval, and structured model analysis. Any remediation action should remain approval-gated.
+
+## Data science portfolio extensions
+
+- [ForecastFlow](projects/forecastflow/index.html) — demand forecasting and inventory optimization.
+- [FairCredit](projects/faircredit/index.html) — explainable credit risk and fairness monitoring.
+- [DataPulse](projects/datapulse/index.html) — real-time data quality and pipeline observability.
