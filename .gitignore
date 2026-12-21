@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Generated project data
+projects/**/data/*.csv
+projects/**/data/*.parquet
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
