@@ -90,3 +90,5 @@ Open the corresponding `index.html` to view the product surface. The dashboard d
 This repository is designed to show how data science becomes a reliable product: clear business questions, measurable model behavior, tested code, and an operational interface.
 
 [Project details](projects/README.md) · [Live portfolio](https://sanikommu321.github.io/incidentiq/)
+
+The ForecastFlow, FairCredit, and DataPulse demos include interactive navigation and action feedback.
