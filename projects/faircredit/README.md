@@ -17,6 +17,8 @@ pip install -r requirements.txt
 pytest
 ```
 
+Run the scoring service with `uvicorn api:app --reload`; it exposes `GET /health` and a validated `POST /score` endpoint. The service returns a risk probability and a review band, never an automatic approval or denial.
+
 FairCredit is a reproducible credit-risk modeling project focused on explainability and governance—not an HTML-only mockup.
 
 ## What is implemented
