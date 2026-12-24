@@ -1,1 +1,1 @@
-"""FairCredit model and governance package."""
+"""FairCredit responsible-ML source package."""
