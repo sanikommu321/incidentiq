@@ -1,36 +1,43 @@
-"""Small, testable data-quality checks for event pipelines."""
+"""Small, deterministic data-quality checks for streaming pipeline events."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 
 import pandas as pd
 
 
 @dataclass(frozen=True)
-class CheckResult:
-    name: str
+class QualityResult:
     passed: bool
-    observed: float | int | str
-    threshold: float | int | str
-    severity: str
+    score: float
+    issues: tuple[str, ...]
 
     def as_dict(self) -> dict[str, object]:
-        return asdict(self)
+        return {"passed": self.passed, "score": round(self.score, 4), "issues": list(self.issues)}
 
 
-def run_quality_checks(frame: pd.DataFrame, required_columns: list[str], max_null_rate: float = 0.02) -> list[CheckResult]:
-    results: list[CheckResult] = []
-    missing = sorted(set(required_columns).difference(frame.columns))
-    results.append(CheckResult("required_columns", not missing, ",".join(missing) or "none", "none", "critical" if missing else "info"))
-    null_rate = float(frame.isna().mean().max()) if len(frame.columns) else 0.0
-    results.append(CheckResult("null_rate", null_rate <= max_null_rate, round(null_rate, 4), max_null_rate, "high" if null_rate > max_null_rate else "info"))
-    duplicate_rate = float(frame.duplicated().mean()) if len(frame) else 0.0
-    results.append(CheckResult("duplicate_rate", duplicate_rate == 0, round(duplicate_rate, 4), 0, "medium" if duplicate_rate else "info"))
-    return results
+def validate_events(frame: pd.DataFrame, required: tuple[str, ...] = ("event_id", "event_type", "event_time", "amount")) -> QualityResult:
+    issues: list[str] = []
+    missing_columns = sorted(set(required).difference(frame.columns))
+    if missing_columns:
+        issues.append(f"missing_columns:{','.join(missing_columns)}")
+        return QualityResult(False, 0.0, tuple(issues))
+    if frame.empty:
+        return QualityResult(False, 0.0, ("empty_batch",))
+    null_rate = float(frame[list(required)].isna().mean().mean())
+    duplicate_rate = float(frame["event_id"].duplicated().mean())
+    if null_rate > 0.01:
+        issues.append(f"null_rate:{null_rate:.3f}")
+    if duplicate_rate > 0.005:
+        issues.append(f"duplicate_rate:{duplicate_rate:.3f}")
+    if (pd.to_numeric(frame["amount"], errors="coerce") < 0).any():
+        issues.append("negative_amount")
+    score = max(0.0, 1.0 - null_rate - duplicate_rate - (0.1 if "negative_amount" in issues else 0.0))
+    return QualityResult(not issues, score, tuple(issues))
 
 
-def quality_score(results: list[CheckResult]) -> float:
-    if not results:
-        return 1.0
-    return round(sum(result.passed for result in results) / len(results), 4)
+def detect_schema_drift(frame: pd.DataFrame, expected_columns: tuple[str, ...]) -> list[str]:
+    actual = set(frame.columns)
+    expected = set(expected_columns)
+    return [f"unexpected_column:{column}" for column in sorted(actual - expected)] + [f"missing_column:{column}" for column in sorted(expected - actual)]
