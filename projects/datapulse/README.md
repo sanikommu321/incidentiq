@@ -18,6 +18,8 @@ pip install -r requirements.txt
 PYTHONPATH=. pytest
 ```
 
+Run the service with `uvicorn api:app --reload`; it exposes `GET /health` and `POST /quality/check` for CSV batches. Uploaded files are parsed as data only and are never executed.
+
 DataPulse is a reproducible data-quality and pipeline-observability project. It turns common streaming-pipeline failure modes into explicit, testable checks rather than presenting a dashboard alone.
 
 ## What is implemented
