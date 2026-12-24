@@ -20,6 +20,7 @@ pip install -r requirements.txt
 python scripts/generate_sample_data.py
 pytest
 uvicorn api:app --reload
+python scripts/evaluate_model.py
 ```
 
 Try `POST /forecast` with:
@@ -29,6 +30,15 @@ Try `POST /forecast` with:
 ```
 
 The browser dashboard is available from `index.html`; the API and modeling code live beside it so the project is easy to review as both a product and an engineering artifact.
+
+## API integration contract
+
+The dashboard can use a deployed API by setting a runtime API base URL in the page integration. The contract is intentionally small:
+
+- `GET /health` returns `{ "status": "ok", "service": "forecastflow" }`.
+- `POST /forecast` accepts `{ "sku": "SNK-104", "horizon": 7 }` and returns a forecast array.
+
+When no API is configured, the static dashboard keeps its deterministic demo fallback so the portfolio page remains usable on GitHub Pages.
 
 ## Next production steps
 
