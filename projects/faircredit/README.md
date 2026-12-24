@@ -1,5 +1,22 @@
 # FairCredit
 
+FairCredit is now backed by a reproducible responsible-ML core in `src/model.py`.
+
+## Model slice
+
+- Generates deterministic synthetic applicant data for local reproducibility.
+- Trains a calibrated logistic-regression risk model.
+- Reports AUC and Brier score rather than accuracy alone.
+- Computes group selection rate and true-positive rate for governance review.
+- Includes tests for model quality and fairness-report shape.
+
+```bash
+cd projects/faircredit
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest
+```
+
 FairCredit is a reproducible credit-risk modeling project focused on explainability and governance—not an HTML-only mockup.
 
 ## What is implemented
