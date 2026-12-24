@@ -1,1 +1,1 @@
-"""DataPulse data-quality package."""
+"""DataPulse data-quality source package."""
