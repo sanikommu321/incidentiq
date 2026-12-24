@@ -1,5 +1,23 @@
 # DataPulse
 
+DataPulse now includes a deterministic data-quality engine in `src/quality.py`.
+
+## Quality checks
+
+- Required-column validation
+- Null-rate monitoring
+- Duplicate-event detection
+- Negative-value checks
+- Explicit schema-drift reporting
+- Quality score suitable for dashboarding and alert thresholds
+
+```bash
+cd projects/datapulse
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+PYTHONPATH=. pytest
+```
+
 DataPulse is a reproducible data-quality and pipeline-observability project. It turns common streaming-pipeline failure modes into explicit, testable checks rather than presenting a dashboard alone.
 
 ## What is implemented
