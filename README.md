@@ -25,11 +25,11 @@ The next backend slice would connect the existing UI contracts to FastAPI endpoi
 - [ForecastFlow source](projects/forecastflow/index.html) — demand forecasting and inventory optimization. **[Open live demo](https://sanikommu321.github.io/incidentiq/projects/forecastflow/)**
 - [FairCredit source](projects/faircredit/index.html) — explainable credit risk and fairness monitoring. **[Open live demo](https://sanikommu321.github.io/incidentiq/projects/faircredit/)**
 - [DataPulse source](projects/datapulse/index.html) — data quality and pipeline observability. **[Open live demo](https://sanikommu321.github.io/incidentiq/projects/datapulse/)**
-- [CMS Claims Analytics](projects/cms-claims-analytics/README.md) — real public CMS Medicare utilization/payment data, aggregate provider analysis, and responsible-use guardrails.
+- [CMS Claims Analytics](https://github.com/sanikommu321/cms-claims-analytics) — real public CMS Medicare utilization/payment data, aggregate provider analysis, reproducible findings, and responsible-use guardrails.
 
 ## Data disclosure
 
-ForecastFlow, FairCredit, DataPulse, and the IncidentIQ demo use synthetic or deterministic sample data. CMS Claims Analytics is designed for a real public CMS release; the dataset is downloaded separately from the official CMS source because releases and schemas can change.
+ForecastFlow, FairCredit, DataPulse, and the IncidentIQ demo use synthetic or deterministic sample data. CMS Claims Analytics is a separate public repository built from a real public CMS release; the raw dataset is downloaded separately from the official CMS source because releases and schemas can change.
 
 ## Backend services
 
