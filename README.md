@@ -22,9 +22,9 @@ The next backend slice would connect the existing UI contracts to FastAPI endpoi
 
 ## Data science portfolio extensions
 
-- [ForecastFlow](projects/forecastflow/index.html) — demand forecasting and inventory optimization.
-- [FairCredit](projects/faircredit/index.html) — explainable credit risk and fairness monitoring.
-- [DataPulse](projects/datapulse/index.html) — real-time data quality and pipeline observability.
+- [ForecastFlow source](projects/forecastflow/index.html) — demand forecasting and inventory optimization. **[Open live demo](https://sanikommu321.github.io/incidentiq/projects/forecastflow/)**
+- [FairCredit source](projects/faircredit/index.html) — explainable credit risk and fairness monitoring. **[Open live demo](https://sanikommu321.github.io/incidentiq/projects/faircredit/)**
+- [DataPulse source](projects/datapulse/index.html) — real-time data quality and pipeline observability. **[Open live demo](https://sanikommu321.github.io/incidentiq/projects/datapulse/)**
 
 ## Backend services
 
