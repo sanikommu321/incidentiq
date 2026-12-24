@@ -1,94 +1,31 @@
-# IncidentIQ — Data Science & ML Engineering Portfolio
+# IncidentIQ
 
-[![Live portfolio](https://img.shields.io/badge/Live%20portfolio-GitHub%20Pages-0e8f68?style=for-the-badge)](https://sanikommu321.github.io/incidentiq/)
-[![Python tests](https://img.shields.io/github/actions/workflow/status/sanikommu321/incidentiq/python-tests.yml?branch=main&label=Python%20tests&style=for-the-badge)](https://github.com/sanikommu321/incidentiq/actions)
-[![License](https://img.shields.io/github/license/sanikommu321/incidentiq?style=for-the-badge)](LICENSE)
+IncidentIQ is an evidence-first production incident intelligence control room. This local prototype demonstrates the intended recruiter-facing product surface for incident triage, log evidence, runbook retrieval, and reliability analytics.
 
-IncidentIQ is a recruiter-facing portfolio that combines a production-operations control room with three reproducible data-science projects. The visual dashboards make the workflows easy to understand; the Python packages, APIs, data checks, and tests make the engineering work inspectable.
+## Included in this build
 
-**Live portfolio:** [sanikommu321.github.io/incidentiq](https://sanikommu321.github.io/incidentiq/)
+- Responsive control-room dashboard with dark navigation and light operational canvas.
+- Overview metrics for active incidents, MTTR, ingest volume, and AI resolution rate.
+- Incident command view with severity, status, and service context.
+- Log explorer with searchable normalized evidence rows.
+- Knowledge base view with runbook/chunk/relevance signals.
+- Analytics view with MTTR, coverage, recurrence, and service distribution visuals.
+- Safe client-side ingestion feedback: uploaded files are only acknowledged in the UI and are never executed.
 
-## What this portfolio demonstrates
+## Run locally
 
-- Applied machine learning: forecasting, feature engineering, baselines, evaluation, and inference APIs.
-- Responsible AI: risk modeling, group-level fairness metrics, and governance-oriented documentation.
-- Data engineering: data contracts, null-rate monitoring, duplicate detection, severity classification, and quality scoring.
-- Production thinking: reproducibility, tests, explicit limitations, deployment workflow, and a path from prototype to service.
+Open `index.html` in a browser. The project is intentionally dependency-free for this prototype so the interaction surface can be reviewed without credentials, a database, or an external model provider.
 
-## Featured projects
+## Production follow-through
 
-| Project | Problem | Engineering evidence | Live demo |
-| --- | --- | --- | --- |
-| [ForecastFlow](projects/forecastflow/README.md) | Forecast retail demand and support replenishment decisions. | Leakage-safe lag features, seasonal-naive baseline, gradient boosting, MAE/RMSE/WAPE, FastAPI endpoint, tests. | [Open dashboard](https://sanikommu321.github.io/incidentiq/projects/forecastflow/) |
-| [FairCredit](projects/faircredit/README.md) | Build a credit-risk workflow that can be evaluated and explained. | Reproducible synthetic data, logistic regression, ROC-AUC, protected-group exclusion, selection-rate/TPR audit, tests. | [Open dashboard](https://sanikommu321.github.io/incidentiq/projects/faircredit/) |
-| [DataPulse](projects/datapulse/README.md) | Detect data-quality failures before they reach downstream consumers. | Required-column contracts, null thresholds, duplicate detection, severity classification, aggregate score, tests. | [Open dashboard](https://sanikommu321.github.io/incidentiq/projects/datapulse/) |
-| IncidentIQ | Triage production incidents using evidence and operational context. | Incident command surface, searchable evidence, runbook retrieval concept, reliability analytics, safe client-side ingestion. | [Open dashboard](https://sanikommu321.github.io/incidentiq/) |
+The next backend slice would connect the existing UI contracts to FastAPI endpoints for multipart log ingestion, deterministic rules, PostgreSQL/pgvector retrieval, and structured model analysis. Any remediation action should remain approval-gated.
 
-## Repository map
+## Data science portfolio extensions
 
-```text
-incidentiq/
-├── index.html                         # portfolio landing page
-├── app.js / styles.css                # IncidentIQ control-room UI
-├── projects/
-│   ├── forecastflow/
-│   │   ├── src/                       # model and feature pipeline
-│   │   ├── api.py                     # FastAPI inference surface
-│   │   ├── scripts/                   # deterministic sample-data generation
-│   │   └── tests/
-│   ├── faircredit/
-│   │   ├── src/                       # model, evaluation, fairness report
-│   │   └── tests/
-│   └── datapulse/
-│       ├── src/                       # reusable data-quality checks
-│       └── tests/
-└── .github/workflows/                 # Pages deployment and Python CI
-```
+- [ForecastFlow](projects/forecastflow/index.html) — demand forecasting and inventory optimization.
+- [FairCredit](projects/faircredit/index.html) — explainable credit risk and fairness monitoring.
+- [DataPulse](projects/datapulse/index.html) — real-time data quality and pipeline observability.
 
-## Run the projects locally
+## Backend services
 
-Each project is independently runnable:
-
-```bash
-cd projects/forecastflow
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/generate_sample_data.py
-pytest
-uvicorn api:app --reload
-```
-
-For FairCredit and DataPulse:
-
-```bash
-cd projects/faircredit   # or projects/datapulse
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-PYTHONPATH=. pytest
-```
-
-Open the corresponding `index.html` to view the product surface. The dashboard data is illustrative; the Python packages are the reproducible engineering artifacts.
-
-## Quality and deployment
-
-- Python tests run through GitHub Actions for all three projects.
-- GitHub Pages deploys the portfolio from `main`.
-- Dependencies are pinned in each project’s `requirements.txt`.
-- Scope is intentionally transparent: sample data is synthetic, and production credentials or customer data are not included.
-
-## Roadmap
-
-1. Add rolling backtests and MLflow experiment tracking to ForecastFlow.
-2. Add calibration curves, model cards, and threshold review to FairCredit.
-3. Add Kafka/Redpanda ingestion, lineage metadata, and warehouse persistence to DataPulse.
-4. Connect IncidentIQ to FastAPI, PostgreSQL/pgvector, and approval-gated remediation workflows.
-
-## About
-
-This repository is designed to show how data science becomes a reliable product: clear business questions, measurable model behavior, tested code, and an operational interface.
-
-[Project details](projects/README.md) · [Live portfolio](https://sanikommu321.github.io/incidentiq/)
-
-The ForecastFlow, FairCredit, and DataPulse demos include interactive navigation and action feedback.
+- [IncidentIQ backend](incidentiq/backend/README.md) — safe log ingestion, deterministic detection, evidence-grounded analysis, runbook citations, and human-gated remediation records.
