@@ -1,5 +1,7 @@
 # FairCredit
 
+> **Synthetic data demo.** Applicant data is deterministic and generated locally for reproducibility; metrics are demonstration outputs, not production credit-portfolio evidence.
+
 FairCredit is now backed by a reproducible responsible-ML core in `src/model.py`.
 
 ## Model slice
@@ -7,7 +9,7 @@ FairCredit is now backed by a reproducible responsible-ML core in `src/model.py`
 - Generates deterministic synthetic applicant data for local reproducibility.
 - Trains a calibrated logistic-regression risk model.
 - Reports AUC and Brier score rather than accuracy alone.
-- Computes group selection rate and true-positive rate for governance review.
+- Computes group selection rate and true-positive rate for governance review; TPR is the share of actual defaults correctly identified as defaults.
 - Includes tests for model quality and fairness-report shape.
 
 ```bash
