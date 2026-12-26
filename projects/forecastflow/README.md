@@ -1,5 +1,7 @@
 # ForecastFlow
 
+> **Synthetic data demo.** ForecastFlow generates deterministic sample demand data for reproducible local evaluation. Dashboard values are illustrative until the evaluation script is run; this is not a production forecast.
+
 ForecastFlow is an end-to-end demand forecasting project for retail operations. It is designed to demonstrate the complete applied-ML loop: reproducible data generation, leakage-safe features, an honest seasonal baseline, model evaluation, an API surface, and tests.
 
 ## Why this is portfolio-worthy
