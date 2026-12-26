@@ -40,4 +40,4 @@ def validate_events(frame: pd.DataFrame, required: tuple[str, ...] = ("event_id"
 def detect_schema_drift(frame: pd.DataFrame, expected_columns: tuple[str, ...]) -> list[str]:
     actual = set(frame.columns)
     expected = set(expected_columns)
-    return [f"unexpected_column:{column}" for column in sorted(actual - expected)] + [f"missing_column:{column}" for column in sorted(expected - actual)]
+    return [f"missing_column:{column}" for column in sorted(expected - actual)] + [f"unexpected_column:{column}" for column in sorted(actual - expected)]
