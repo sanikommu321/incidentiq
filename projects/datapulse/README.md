@@ -1,5 +1,7 @@
 # DataPulse
 
+> **Synthetic data demo.** The browser dashboard and tests use deterministic sample event data; no production pipeline or live customer data is represented.
+
 DataPulse now includes a deterministic data-quality engine in `src/quality.py`.
 
 ## Quality checks
