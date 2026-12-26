@@ -57,5 +57,5 @@ def fairness_report(model: CalibratedClassifierCV, frame: pd.DataFrame, threshol
     for group, subset in frame.assign(predicted_default=predicted_default).groupby("group"):
         actual_positive = subset["default"] == 1
         predicted_positive = subset["predicted_default"]
-        rows.append({"group": group, "selection_rate": float((~predicted_positive).mean()), "tpr": float((~predicted_positive[actual_positive]).mean()) if actual_positive.any() else 0.0, "count": int(len(subset))})
+        rows.append({"group": group, "selection_rate": float((~predicted_positive).mean()), "tpr": float(predicted_positive[actual_positive].mean()) if actual_positive.any() else 0.0, "count": int(len(subset))})
     return pd.DataFrame(rows).sort_values("group").reset_index(drop=True)
